@@ -111,6 +111,36 @@ if check_all "$DELIVERY" "$TMP_DIR/ci.yml" "$FORGEJO"; then
 else
     echo "  [PASS] Mutante 3 (sem OIDC) capturado com precisão"
 fi
+cp "$WORKFLOW" "$TMP_DIR/ci.yml"
+
+# Mutante 4: notify sem depender do publish-site (manifesto de esteira incompleta)
+sed 's/needs: \[test, publish-site\]/needs: [test]/' "$WORKFLOW" > "$TMP_DIR/ci.yml"
+if check_all "$DELIVERY" "$TMP_DIR/ci.yml" "$FORGEJO"; then
+    echo "  [FAIL] Mutante 4 (notify sem needs do publish-site) não foi capturado!"
+    exit 1
+else
+    echo "  [PASS] Mutante 4 (notify sem needs do publish-site) capturado com precisão"
+fi
+cp "$WORKFLOW" "$TMP_DIR/ci.yml"
+
+# Mutante 5: manifest_url apontando pra outro repo (interruptor trocado)
+sed 's|gost-profile-kollontai/releases|gost-profile-lilya/releases|' "$DELIVERY" > "$TMP_DIR/delivery.toml"
+if check_all "$TMP_DIR/delivery.toml" "$WORKFLOW" "$FORGEJO"; then
+    echo "  [FAIL] Mutante 5 (manifest_url de outro repo) não foi capturado!"
+    exit 1
+else
+    echo "  [PASS] Mutante 5 (manifest_url de outro repo) capturado com precisão"
+fi
+cp "$DELIVERY" "$TMP_DIR/delivery.toml"
+
+# Mutante 6: release latest criada como pre-release (manifesto inalcançável)
+sed 's|gh release create latest --title|gh release create latest --prerelease --title|' "$WORKFLOW" > "$TMP_DIR/ci.yml"
+if check_all "$DELIVERY" "$TMP_DIR/ci.yml" "$FORGEJO"; then
+    echo "  [FAIL] Mutante 6 (latest pre-release) não foi capturado!"
+    exit 1
+else
+    echo "  [PASS] Mutante 6 (latest pre-release) capturado com precisão"
+fi
 
 echo "✔ [GREEN TEST] Todas as asserções e mutações foram aprovadas com 100% de conformidade."
 exit 0
