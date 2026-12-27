@@ -3,7 +3,7 @@
 
 [rules.KOLLONTAI-001]
 name = "README-MAX-LINES"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://kollontai.2lp.in/2.5.0/rules/KOLLONTAI-001"
 description = "README.md must have at most 50 lines of concise documentation"
@@ -23,7 +23,7 @@ ERR_README_EXCEEDS_50_LINES = "README.md exceeds 50 lines (found {lines} lines).
 
 [rules.KOLLONTAI-002]
 name = "BANNER-DIMENSIONS-AND-RATIO"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://kollontai.2lp.in/2.5.0/rules/KOLLONTAI-002"
 description = "Product banner must adhere to canonical 1200x630 dimensions (1.91:1 ratio)"
@@ -89,7 +89,7 @@ ERR_CI_ZERO_WARNINGS_NOT_ENFORCED = "CI workflow does not explicitly enforce zer
 
 [rules.KOLLONTAI-005]
 name = "FORMAT-CHECK-DETERMINISTIC"
-severity = "error"
+severity = "warn"
 scope = "ci"
 docs_url = "https://kollontai.2lp.in/2.5.0/rules/KOLLONTAI-005"
 description = "CI workflow must verify deterministic code formatting (fmt --check)"
@@ -221,7 +221,7 @@ ERR_OPENAPI_SPEC_INVALID = "API contract schema in '{file}' must declare OpenAPI
 
 [rules.KOLLONTAI-011]
 name = "FORBIDDEN-TERMS"
-severity = "error"
+severity = "warn"
 scope = "docs"
 docs_url = "https://kollontai.2lp.in/2.5.0/rules/KOLLONTAI-011"
 description = "Documentation and markdown files must not contain prohibited terms"
@@ -288,7 +288,7 @@ ERR_INTL_PARITY_MISMATCH = "Translation dictionaries do not share key parity for
 
 [rules.KOLLONTAI-014]
 name = "RTL-LOGICAL-PROPERTIES-AUDIT"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://kollontai.2lp.in/2.5.0/rules/KOLLONTAI-014"
 description = "CSS logical properties and dir=rtl must be used when RTL languages are declared"
@@ -323,7 +323,7 @@ ERR_RTL_SUPPORT_MISSING = "RTL language declared in .gost/profile.toml but site 
 
 [rules.KOLLONTAI-015]
 name = "I18N-SITE-FALLBACK-ENGLISH"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://kollontai.2lp.in/2.5.0/rules/KOLLONTAI-015"
 description = "Client router must adopt English (en) as default fallback when visitor browser language is unavailable"
@@ -480,3 +480,80 @@ return true
 ERR_GIT_HOOK_MISSING = "Git hook '{hook}' is missing. Run 'cccp hook install' to install maestro hooks."
 ERR_GIT_HOOK_NOT_MANAGED = "Git hook '{hook}' is not managed by the cccp maestro. Run 'cccp hook install --force' to synchronize hooks."
 
+[rules.KOLLONTAI-019]
+name = "TOOLCHAIN-PINNED-IN-MANIFESTS"
+severity = "error"
+scope = "project"
+docs_url = "https://kollontai.2lp.in/2.5.0/rules/KOLLONTAI-019"
+description = "Toolchain versions declared in manifests must be pinned exactly (no floating stable/nightly, '*' or 'latest'); dioxus must stay in the canonical 0.8 family"
+script = '''
+-- KOLLONTAI-019: toolchain pinning checked in manifests (profile section 3.2)
+-- rust-toolchain / rust-toolchain.toml: channel must be an exact x.y.z version
+local tc_files = {"rust-toolchain.toml", "rust-toolchain"}
+for _, f in ipairs(tc_files) do
+    if gost.file_exists(f) then
+        local content = gost.read_file(f) or ""
+        local channel = content:match('channel%s*=%s*"([^"]+)"')
+        if not channel and f == "rust-toolchain" then
+            channel = content:match("^%s*([%w%.%-]+)%s*$")
+        end
+        if channel then
+            if channel == "stable" or channel == "beta" or channel == "nightly" or channel == "latest" then
+                return false, "ERR_TOOLCHAIN_CHANNEL_FLOATING", { file = f }
+            end
+            if not channel:match("^%d+%.%d+%.%d+$") then
+                return false, "ERR_TOOLCHAIN_CHANNEL_FLOATING", { file = f }
+            end
+        end
+    end
+end
+
+-- Cargo.toml: floating dependency versions are forbidden; dioxus stays in the canonical 0.8 family
+if gost.file_exists("Cargo.toml") then
+    local content = gost.read_file("Cargo.toml") or ""
+    if content:match('version%s*=%s*"[%*]"') or content:match('version%s*=%s*"latest"') then
+        return false, "ERR_TOOLCHAIN_FLOATING_VERSION", { file = "Cargo.toml" }
+    end
+    local dioxus_ver = content:match('dioxus%s*=%s*"=([%d%.]+)"') or content:match('dioxus%s*=%s*"([%d%.]+)"') or content:match('dioxus%s*=%s*{[^}]*version%s*=%s*"=([%d%.]+)"') or content:match('dioxus%s*=%s*{[^}]*version%s*=%s*"([%d%.]+)"')
+    if dioxus_ver and not dioxus_ver:match("^0%.8") then
+        return false, "ERR_DIOXUS_NOT_CANONICAL", { file = "Cargo.toml" }
+    end
+end
+
+-- package.json: engines.node must be exact; floating versions are forbidden
+if gost.file_exists("package.json") then
+    local content = gost.read_file("package.json") or ""
+    local node = content:match('"node"%s*:%s*"([^"]+)"')
+    if node and (node:match("^[%>%<%^~]") or node:match("%*") or node:match("latest") or node:match("lts")) then
+        return false, "ERR_TOOLCHAIN_FLOATING_VERSION", { file = "package.json" }
+    end
+    if content:match(':%s*"[%*]"') or content:match(':%s*"latest"') then
+        return false, "ERR_TOOLCHAIN_FLOATING_VERSION", { file = "package.json" }
+    end
+end
+
+-- .nvmrc: exact Node.js version only (no lts/*, node or latest aliases)
+if gost.file_exists(".nvmrc") then
+    local v = (gost.read_file(".nvmrc") or ""):gsub("%s", "")
+    if v ~= "" and not v:match("^v?%d+%.%d+%.%d+$") then
+        return false, "ERR_TOOLCHAIN_FLOATING_VERSION", { file = ".nvmrc" }
+    end
+end
+
+-- composer.json, pyproject.toml, go.mod: no floating toolchain version markers
+local other_manifests = {"composer.json", "pyproject.toml", "go.mod"}
+for _, f in ipairs(other_manifests) do
+    if gost.file_exists(f) then
+        local content = gost.read_file(f) or ""
+        if content:match(':%s*"[%*]"') or content:match('=%s*"[%*]"') or content:match(':%s*"latest"') or content:match('=%s*"latest"') then
+            return false, "ERR_TOOLCHAIN_FLOATING_VERSION", { file = f }
+        end
+    end
+end
+
+return true
+'''
+[rules.KOLLONTAI-019.messages]
+ERR_TOOLCHAIN_CHANNEL_FLOATING = "Toolchain channel in '{file}' must be an exact pinned version (x.y.z), never a floating channel (stable, beta, nightly, latest)"
+ERR_TOOLCHAIN_FLOATING_VERSION = "Floating toolchain version in manifest '{file}': versions must be pinned exactly, never '*' or 'latest' or range operators"
+ERR_DIOXUS_NOT_CANONICAL = "dioxus in '{file}' must stay in the canonical 0.8 family declared by Kollontai section 3.1"

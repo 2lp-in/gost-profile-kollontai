@@ -72,6 +72,18 @@ if ! grep -q "languages/" "$ROOT_DIR/profile.md"; then
 fi
 echo "  [PASS] profile.md referencia o catálogo tático de linguagens"
 
+# 4.1 Recepção gost#45 -> kollontai#50: profile.md aponta pra casa própria
+# e registra a origem; nenhuma referência à antiga casa no repo gost.
+if grep -q 'specs/languages/<lang>.md` da norma GOST' "$ROOT_DIR/profile.md"; then
+  echo "FAIL: profile.md ainda aponta pra specs/languages/ da norma GOST"
+  exit 1
+fi
+if ! grep -q 'gost-profile-kollontai#50' "$ROOT_DIR/profile.md"; then
+  echo "FAIL: registro de recepção kollontai#50 ausente em profile.md"
+  exit 1
+fi
+echo "  [PASS] Recepção gost#45 registrada; apontamento é a casa própria languages/"
+
 echo "=== [MUTATION] Verificando sensibilidade dos testes normativos a mutações ==="
 
 # Mutante 1: Omissão de tier
