@@ -31,6 +31,9 @@
 
 ## [Unreleased]
 
+### Features
+- **ci:** publicação do site pelo modelo `ci_ready` (GOST §10.9, filho do lumen/gost#109) — `.gost/delivery.toml` declara `name`/`domain`/`manifest_url` na frente `[sites]`; workflow do GitHub ganha `publish-site` em tag `v*` (bundle `site.tar.gz` na release da tag + descritor com digest) e o job final `notify` (manifesto `ci-manifest.json` na release `latest`, OIDC efêmero, URL/audiência por variáveis do repo com skip verde); contrato em `docs/ci-ready-publicacao.md` e `tests/test_ci_ready_contract.sh`; o `deploy-site` da forja permanece até a prova de aceite de ponta a ponta (ref #46)
+
 ### Documentation
 - **spec:** cascata de versões — Kollontai 2.5.0 herdando a GOSPLAN 1.3.0 (cadeia da tranche §4.1), snapshot `site/2.5.0` (com `languages/`) e `UPGRADE.md` encadeado (`replaces` 2.4.0, `valid_since` 2.1.0) (ref lumen/gost#106)
 - **spec:** cascata de versões da revisão 2026-12 — Kollontai 2.4.0 herdando a GOSPLAN 1.2.0, snapshot `site/2.4.0` (com `languages/`) e `UPGRADE.md` encadeado (`replaces` 2.3.0, `valid_since` 2.1.0) (ref lumen/gost#55)
