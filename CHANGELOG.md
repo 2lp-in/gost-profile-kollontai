@@ -3,6 +3,7 @@
 ## [0.1.3] - 2026-12-27
 
 ### Documentation
+- atualizar o card social pro modelo novo da Banca (ref #43 - ph3)
 - alinhar assinatura e rodapé à forma canônica (LILYA-002) (ref #47 - ph3)
 
 ### Maintenance

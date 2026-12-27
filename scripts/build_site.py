@@ -69,9 +69,13 @@ html_template = f"""<!DOCTYPE html>
   <meta property="og:title" content="Perfil de Implementação Kollontai — GOST">
   <meta property="og:description" content="Especificação canônica de infraestrutura, CI/CD, testes e ferramentas do perfil Kollontai para o padrão GOST.">
   <meta property="og:url" content="https://kollontai.2lp.in/{PROFILE_VERSION}/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://kollontai.2lp.in/assets/og_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Perfil de Implementação Kollontai — GOST">
   <meta name="twitter:description" content="Especificação canônica de infraestrutura, CI/CD, testes e ferramentas do perfil Kollontai para o padrão GOST.">
+  <meta name="twitter:image" content="https://kollontai.2lp.in/assets/og_preview.png">
 
   <style>
     :root {{
