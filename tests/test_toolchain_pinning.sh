@@ -91,6 +91,41 @@ else
     FAILED=1
 fi
 
+# 4. Mutantes no motor real (lunokhod), quando o binario esta presente
+if command -v lunokhod > /dev/null 2>&1; then
+    FIX_DIR="$(mktemp -d)"
+    trap 'rm -rf "$FIX_DIR"' EXIT
+    mkdir -p "$FIX_DIR/.gost"
+    cp "$REPO_DIR/rules.toml" "$FIX_DIR/.gost/rules.toml"
+
+    printf '[toolchain]\nchannel = "stable"\n' > "$FIX_DIR/rust-toolchain.toml"
+    if { CI=true lunokhod -d "$FIX_DIR" check --scope project 2>&1 || true; } | grep "KOLLONTAI-019" | grep -qi "fail"; then
+        echo "  [PASS] Mutante A (channel=stable) reprovado pela KOLLONTAI-019 no motor"
+    else
+        echo "  [FAIL] Mutante A (channel=stable) nao reprovado"
+        FAILED=1
+    fi
+
+    printf '[toolchain]\nchannel = "1.100.0"\n' > "$FIX_DIR/rust-toolchain.toml"
+    printf '[dependencies]\ndioxus = "0.7"\n' > "$FIX_DIR/Cargo.toml"
+    if { CI=true lunokhod -d "$FIX_DIR" check --scope project 2>&1 || true; } | grep "KOLLONTAI-019" | grep -qi "fail"; then
+        echo "  [PASS] Mutante B (dioxus=0.7) reprovado pela KOLLONTAI-019 no motor"
+    else
+        echo "  [FAIL] Mutante B (dioxus=0.7) nao reprovado"
+        FAILED=1
+    fi
+
+    printf '[dependencies]\ndioxus = "0.8"\n' > "$FIX_DIR/Cargo.toml"
+    if { CI=true lunokhod -d "$FIX_DIR" check --scope project 2>&1 || true; } | grep "KOLLONTAI-019" | grep -qi "pass"; then
+        echo "  [PASS] Controle (channel exato + dioxus=0.8) aprovado pela KOLLONTAI-019 no motor"
+    else
+        echo "  [FAIL] Controle (channel exato + dioxus=0.8) nao aprovado"
+        FAILED=1
+    fi
+else
+    echo "  [SKIP] lunokhod ausente: mutantes no motor cobertos pela esteira da forja"
+fi
+
 if [ $FAILED -ne 0 ]; then
     echo "=== [RESULT] FALHA KOLLONTAI-019 ==="
     exit 1
