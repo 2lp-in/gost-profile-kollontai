@@ -31,6 +31,9 @@
 
 ## [Unreleased]
 
+### Maintenance
+- **catalog:** `.gost/rules.toml` recompilado com paridade byte a byte à raiz — severidades §17 de KOLLONTAI-001, 002, 005, 011, 014 e 015 em `warn` no compilado, com guarda `tests/test_gost_rules_compiled.sh` (closes #42)
+
 ### Documentation
 - **spec:** cascata de versões — Kollontai 2.5.0 herdando a GOSPLAN 1.3.0 (cadeia da tranche §4.1), snapshot `site/2.5.0` (com `languages/`) e `UPGRADE.md` encadeado (`replaces` 2.4.0, `valid_since` 2.1.0) (ref lumen/gost#106)
 - **spec:** cascata de versões da revisão 2026-12 — Kollontai 2.4.0 herdando a GOSPLAN 1.2.0, snapshot `site/2.4.0` (com `languages/`) e `UPGRADE.md` encadeado (`replaces` 2.3.0, `valid_since` 2.1.0) (ref lumen/gost#55)
