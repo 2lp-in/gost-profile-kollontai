@@ -95,3 +95,9 @@ description = "Os hooks do Git devem estar instalados e ativamente gerenciados p
 [rules.KOLLONTAI-018.messages]
 ERR_GIT_HOOK_MISSING = "O git hook '{hook}' está ausente. Execute 'cccp hook install' para instalar os hooks do maestro."
 ERR_GIT_HOOK_NOT_MANAGED = "O git hook '{hook}' não é gerenciado pelo maestro cccp. Execute 'cccp hook install --force' para sincronizar os hooks."
+[rules.KOLLONTAI-019]
+description = "As versoes de toolchain declaradas nos manifestos devem ser fixadas exatamente (nada de canal flutuante stable/nightly, '*' ou 'latest'); o dioxus permanece na familia canonica 0.8"
+[rules.KOLLONTAI-019.messages]
+ERR_TOOLCHAIN_CHANNEL_FLOATING = "O canal de toolchain em '{file}' deve ser uma versao exata fixada (x.y.z), nunca um canal flutuante (stable, beta, nightly, latest)"
+ERR_TOOLCHAIN_FLOATING_VERSION = "Versao de toolchain flutuante no manifesto '{file}': versoes devem ser fixadas exatamente, nunca '*' ou 'latest' ou operadores de faixa"
+ERR_DIOXUS_NOT_CANONICAL = "O dioxus em '{file}' deve permanecer na familia canonica 0.8 declarada na secao 3.1 do Kollontai"

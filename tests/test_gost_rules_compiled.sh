@@ -38,7 +38,7 @@ import tomllib
 for path in ["'$ROOT_RULES'", "'$COMPILED_RULES'"]:
     with open(path, "rb") as f:
         rules = tomllib.load(f).get("rules", {})
-    assert len(rules) == 18, f"{path}: esperado 18 regras, obtido {len(rules)}"
+    assert len(rules) == 19, f"{path}: esperado 19 regras, obtido {len(rules)}"
     warn = {"KOLLONTAI-001", "KOLLONTAI-002", "KOLLONTAI-005",
             "KOLLONTAI-011", "KOLLONTAI-014", "KOLLONTAI-015"}
     for rid, data in rules.items():

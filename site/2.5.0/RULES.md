@@ -136,6 +136,18 @@ As regras arquiteturais (DDD/Hexagonal), estruturas de diretórios, templates de
 Para aplicações gráficas multiplataforma em Rust (Web WASM, Desktop via Tao/Wry e Mobile Android/iOS), o perfil Kollontai adota o **Dioxus 0.8** (`dioxus = "0.8"`):
 * **Ergonomia Mobile Obrigatória:** Respeito a `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)`, alvos de toque mínimos de `48px` com `touch-action: manipulation` e navegação adaptativa (barra inferior em telas `< 640px` e barra lateral compacta em `640px–1024px`).
 
+### 3.2 Conferência Mecânica da Pinagem nos Manifestos (KOLLONTAI-019)
+
+A matriz da §3 só vale se o manifesto de cada repositório **pin**ar o que ela homologa. A regra de catálogo **KOLLONTAI-019** (`TOOLCHAIN-PINNED-IN-MANIFESTS`, escopo `project`, severidade `error`) confere mecanicamente, em cada manifesto presente no repositório avaliado:
+
+* **Rust:** `rust-toolchain.toml`/`rust-toolchain`, quando presentes, fixam `channel` em versão exata (`x.y.z`); canais flutuantes (`stable`, `beta`, `nightly`) reprovam. No `Cargo.toml`, a dependência `dioxus`, quando presente, fixa a família canônica da §3.1 (`0.8`); versão de dependência declarada como `*` ou `latest` reprova em qualquer manifesto.
+* **JavaScript/TypeScript:** `.nvmrc`, quando presente, fixa versão exata do Node.js (nada de `lts/*`, `node` ou `latest`); em `package.json`, `engines.node`, quando declarado, é versão exata, sem operadores (`>=`, `^`, `~`, `*`).
+* **PHP/Go/Python:** valem as mesmas vedações de flutuação (`*`/`latest`) nos campos de toolchain dos manifestos (`composer.json`, `go.mod`, `pyproject.toml`), quando presentes.
+
+Manifesto ausente não reprova: a regra avalia os manifestos que o repositório declara. Versão **mínima** homologada (`>=`) na matriz é piso de homologação, não pinagem: onde a cláusula exige reprodutibilidade, o manifesto fixa a versão exata resolvida.
+
+> **Fronteira de camada:** XDG completo e `NO_COLOR` são cláusula da **GOST §13.1**, não deste perfil. Não há regra Kollontai para essa cláusula e nenhuma deve ser criada aqui: a conferência dela mora no repositório da GOST, dona da cláusula. Registrado neste ticket (#41) conforme a regra de colocação (regra é da norma e mora no repo da norma dona). O §4 deste perfil trata apenas do protocolo XDG **do atualizador Kollontai**, que é contrato tático próprio, sem prejuízo da cláusula geral da GOST.
+
 ---
 
 ## 4. Protocolo de Auto-Atualização (XDG) e Manifesto de Distribuição
@@ -447,7 +459,7 @@ Todo artefato executável gerado no perfil Kollontai está sujeito a validação
 
 ---
 
-## 10. Decretos Regulamentadores de Engenharia (KOLLONTAI-001 a KOLLONTAI-018)
+## 10. Decretos Regulamentadores de Engenharia (KOLLONTAI-001 a KOLLONTAI-019)
 
 O catálogo tático do perfil Kollontai estabelece parâmetros objetivos de engenharia e conformidade técnica para todos os projetos subordinados:
 
@@ -471,6 +483,7 @@ O catálogo tático do perfil Kollontai estabelece parâmetros objetivos de enge
 | **KOLLONTAI-016** | `FORBIDDEN-PATH-DEPENDENCIES` | `project` | `error` | Proibição de dependências locais via caminho (path = "...") em manifestos de pacotes. |
 | **KOLLONTAI-017** | `LICENSING-MATRIX-COMPLIANCE` | `project` | `error` | Conformidade da matriz de licenciamento (GPL-3.0 padrão em software e satélites modulares). |
 | **KOLLONTAI-018** | `GIT-HOOKS-MAESTRO-PARITY` | `project` | `error` | Hooks essenciais do Git instalados e ativamente gerenciados pelo maestro `cccp`. |
+| **KOLLONTAI-019** | `TOOLCHAIN-PINNED-IN-MANIFESTS` | `project` | `error` | Toolchain pinada conferida nos manifestos (§3.2): canais e motores em versão exata, Dioxus na família canônica `0.8`, nada de versão flutuante (`*`/`latest`). |
 
 ### 10.1 Severidades em Camadas do Catálogo
 
@@ -496,6 +509,7 @@ As severidades do catálogo aplicam a diretriz em camadas da GOST (§17): `error
 | **KOLLONTAI-016** | `error` | `error` | (d) Dependência por caminho rompe a reprodutibilidade e o contrato de resolução pelos registros. |
 | **KOLLONTAI-017** | `error` | `error` | (d) A matriz de licenciamento (GOST §3) é contrato jurídico com quem recebe e redistribui o software. |
 | **KOLLONTAI-018** | `error` | `error` | (a) Os hooks do Maestro são a fiscalização local do ciclo; sem paridade, os portões de commit perdem a garantia. |
+| **KOLLONTAI-019** | — | `error` | (d) Regra nova (#41): a pinagem da toolchain é o contrato de reprodutibilidade entre a matriz homologada (§3) e os manifestos que a consomem; versão flutuante rompe esse contrato em silêncio. |
 
 
 ---

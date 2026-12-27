@@ -39,6 +39,9 @@
 
 ## [Unreleased]
 
+### Features
+- **catalog:** nova regra **KOLLONTAI-019** `TOOLCHAIN-PINNED-IN-MANIFESTS` (§3.2) — toolchain pinada conferida nos manifestos: channel/engines em versão exata, Dioxus na família canônica `0.8`, nada de flutuante (`*`/`latest`); fronteira registrada de que XDG/`NO_COLOR` é cláusula da GOST §13.1, sem regra neste perfil (closes #41 - ph9)
+
 ### Maintenance
 - **catalog:** `.gost/rules.toml` recompilado com paridade byte a byte à raiz — severidades §17 de KOLLONTAI-001, 002, 005, 011, 014 e 015 em `warn` no compilado, com guarda `tests/test_gost_rules_compiled.sh` (closes #42 - ph9)
 
