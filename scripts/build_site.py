@@ -390,8 +390,11 @@ html_template = f"""<!DOCTYPE html>
 
     <footer class="site-footer">
       <div class="footer-canonical">
+        <div class="footer-line footer-line-identity">
+          Orgulhosamente produzido por uma <a href="https://travesti.2lp.in/pt/">travesti latina</a> 🏳️‍⚧️ :)
+        </div>
         <div class="footer-line footer-line-metadata">
-          Perfil Kollontai {PROFILE_VERSION} • GOST 3.1.0 • <a href="https://kollontai.2lp.in/{PROFILE_VERSION}/RULES.md" target="_blank" rel="noopener">CC-BY-SA-4.0</a>
+          gost-profile-kollontai v0.1.2 • por <a href="https://lumen.pink">Lumen Pink</a> • Brasil 🇧🇷 • <a href="https://gambi.2lp.in/lumen/gost-profile-kollontai/src/branch/main/LICENSE">CC-BY-SA-4.0</a>
         </div>
       </div>
     </footer>
