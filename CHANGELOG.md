@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3] - 2026-12-27
+
+### Documentation
+- atualizar o card social pro modelo novo da Banca (ref #43 - ph3)
+
+### Maintenance
+- **release:** v0.1.2 — selo da cascata Kollontai 2.5.0 (ref lumen/gost#106)' (#45) from chore/release-v0-1-2 into main
+
 ## [0.1.2] - 2026-12-21
 
 ### Maintenance
