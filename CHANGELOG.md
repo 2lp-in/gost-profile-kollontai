@@ -41,6 +41,7 @@
 ## [Unreleased]
 
 ### Features
+- **ci:** publicação do site pelo modelo `ci_ready` (GOST §10.9, filho do lumen/gost#109) — `.gost/delivery.toml` declara `name`/`domain`/`manifest_url` na frente `[sites]`; workflow do GitHub ganha `publish-site` em tag `v*` (bundle `site.tar.gz` na release da tag + descritor com digest) e o job final `notify` (manifesto `ci-manifest.json` na release `latest`, OIDC efêmero, URL/audiência por variáveis do repo com skip verde); contrato em `docs/ci-ready-publicacao.md` e `tests/test_ci_ready_contract.sh`; o `deploy-site` da forja permanece até a prova de aceite de ponta a ponta (closes #46 - ph9)
 - **catalog:** nova regra **KOLLONTAI-019** `TOOLCHAIN-PINNED-IN-MANIFESTS` (§3.2) — toolchain pinada conferida nos manifestos: channel/engines em versão exata, Dioxus na família canônica `0.8`, nada de flutuante (`*`/`latest`); fronteira registrada de que XDG/`NO_COLOR` é cláusula da GOST §13.1, sem regra neste perfil (closes #41 - ph9)
 
 ### Maintenance
