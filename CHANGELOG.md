@@ -32,7 +32,7 @@
 ## [Unreleased]
 
 ### Features
-- **catalog:** nova regra **KOLLONTAI-019** `TOOLCHAIN-PINNED-IN-MANIFESTS` (§3.2) — toolchain pinada conferida nos manifestos: channel/engines em versão exata, Dioxus na família canônica `0.8`, nada de flutuante (`*`/`latest`); fronteira registrada de que XDG/`NO_COLOR` é cláusula da GOST §13.1, sem regra neste perfil (closes #41)
+- **catalog:** nova regra **KOLLONTAI-019** `TOOLCHAIN-PINNED-IN-MANIFESTS` (§3.2) — toolchain pinada conferida nos manifestos: channel/engines em versão exata, Dioxus na família canônica `0.8`, nada de flutuante (`*`/`latest`); fronteira registrada de que XDG/`NO_COLOR` é cláusula da GOST §13.1, sem regra neste perfil (closes #41 - ph9)
 
 ### Documentation
 - **spec:** cascata de versões — Kollontai 2.5.0 herdando a GOSPLAN 1.3.0 (cadeia da tranche §4.1), snapshot `site/2.5.0` (com `languages/`) e `UPGRADE.md` encadeado (`replaces` 2.4.0, `valid_since` 2.1.0) (ref lumen/gost#106)
