@@ -1,15 +1,31 @@
-name: "CI / Checks (GitHub)"
+name: "CI"
 
-# Espelho de checks do .forgejo/workflows/ci.yml para o GitHub:
-# so o job de checks roda aqui; publish/deploy seguem em casa.
-# Desacoplado da infra: nenhum endereco de infra neste arquivo.
+# CI do perfil Kollontai — roda só no GitHub Actions.
+# Checks em push de main e em pull request; publicação do site só em
+# tag v* (lumen/gost#57), pelo modelo ci_ready (GOST §10.9, desenho do
+# lumen/gost#109): o job publish-site anexa o bundle à release da tag e
+# emite o descritor, e o job final notify publica o manifesto
+# ci-manifest.json na release latest e avisa o Gossnab uma única vez
+# por (repo, SHA), com o token OIDC efêmero do run. Quem implanta é o
+# Kombinat, como passo derradeiro, a partir do manifest_url declarado
+# no .gost/delivery.toml. Contrato: docs/ci-ready-publicacao.md.
+# Desacoplado da infra: endereço e audiência do Gossnab vêm de
+# variáveis do repo; sem elas, o notify é pulado como verde e um clone
+# sem a infra roda a esteira inteira verde. Nenhum segredo neste
+# arquivo além do GITHUB_TOKEN do próprio run.
 
 on:
   push:
     branches:
       - main
+    tags:
+      - 'v*'
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -45,3 +61,110 @@ jobs:
             cccp check --strict
           fi
           echo "All normative technical specifications and tests passed."
+
+  # Publica o bundle do site como asset da release da tag e emite o
+  # descritor que o notify monta em manifesto. O site é árvore
+  # estática versionada neste repo: o bundle é o mesmo site.tar.gz
+  # que o caminho antigo produzia pro registro da forja. Runner
+  # padrão (tem gh e jq); nenhum segredo além do GITHUB_TOKEN.
+  publish-site:
+    name: "Publish Site Bundle & Descriptor"
+    needs: [test]
+    if: success() && github.server_url == 'https://github.com' && startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Montar o bundle do site"
+        run: |
+          tar -czf site.tar.gz -C site .
+          ls -lh site.tar.gz
+
+      - name: "Publicar o bundle na release da tag"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REL="${GITHUB_REF#refs/tags/}"
+          echo "REL=$REL" >> "$GITHUB_ENV"
+          gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --title "kollontai ${REL}"
+          gh release upload "$REL" site.tar.gz --clobber
+
+      - name: "Emitir o descritor do artefato site"
+        run: |
+          VERSION=$(head -n 1 VERSION | tr -d ' \r\n')
+          DIGEST="sha256:$(sha256sum site.tar.gz | cut -d' ' -f1)"
+          mkdir -p descriptors
+          jq -n --arg type "site" --arg name "site.tar.gz" --arg version "$VERSION" \
+            --arg location "https://github.com/${{ github.repository }}/releases/download/${REL}/site.tar.gz" \
+            --arg digest "$DIGEST" \
+            '{type: $type, name: $name, version: $version, location: $location, digest: $digest}' \
+            > descriptors/site.tar.gz.json
+          cat descriptors/site.tar.gz.json
+
+      - name: "Guardar descritor pro notify"
+        uses: actions/upload-artifact@v4
+        with:
+          name: descriptor-kollontai
+          path: descriptors/*.json
+          if-no-files-found: error
+
+  notify:
+    # Fase final canônica (gossnab#112): avisa o Gossnab uma
+    # única vez por (repo, SHA), com o manifesto de artefatos.
+    # Autenticação pelo token OIDC efêmero do run (gossnab#120 —
+    # sem segredo de notify em repo nenhum) e endpoint/audiência
+    # por variável do repo (gossnab#124): sem as variáveis, o job
+    # é pulado como verde e um clone sem a infra roda a esteira
+    # inteira verde.
+    needs: [test, publish-site]
+    if: success() && vars.GOSSNAB_URL != '' && vars.GOSSNAB_AUDIENCE != ''
+    runs-on: ubuntu-latest
+    # Sem checkout neste job: o gh resolve o repo por GH_REPO
+    # (sem contexto de git ele morre com "not a git repository").
+    env:
+      GH_REPO: ${{ github.repository }}
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Baixar os descritores dos artefatos
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: descriptor-*
+          path: descriptors
+          merge-multiple: true
+      - name: Montar o manifesto
+        id: manifest
+        run: |
+          count=$(find descriptors -name '*.json' 2>/dev/null | wc -l)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -gt 0 ]; then
+            jq -s '{repo: "${{ github.repository }}", sha: "${{ github.sha }}", artifacts: .}' descriptors/*.json > ci-manifest.json
+          fi
+      - name: Publicar o manifesto na release latest
+        if: steps.manifest.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "latest (CI)"
+          # Release latest sempre PUBLICADA, nunca draft e nunca
+          # pre-release: a URL releases/latest/download/<asset> — a
+          # que o Kombinat usa pra buscar o manifesto — só resolve
+          # releases estáveis (prova da Banca, banca#131).
+          gh release edit latest --draft=false --prerelease=false
+          gh release upload latest ci-manifest.json --clobber
+      - name: Notificar o Gossnab (ci_ready)
+        if: steps.manifest.outputs.count != '0'
+        run: |
+          token=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=${{ vars.GOSSNAB_AUDIENCE }}" | jq -r .value)
+          curl -fsS -X POST "${{ vars.GOSSNAB_URL }}/api/v1/webhooks/github" \
+            -H "X-GitHub-Event: ci_ready" \
+            -H "Authorization: Bearer $token" \
+            -H "Content-Type: application/json" \
+            --data-binary @ci-manifest.json

@@ -1,6 +1,16 @@
 # Manifesto Declarativo de Continuous Deployment (CD) — Kollontai Profile
 # Conforme convenções de presença ativa da Metanorma GOST v3.0
+#
+# Frente de site: o Kombinat publica o site a partir do manifesto
+# ci_ready (GOST §10.9) — contrato em docs/ci-ready-publicacao.md,
+# implementação no kombinat#77. O manifest_url é a URL padronizada do
+# manifesto publicado pela CI (release latest do espelho no GitHub):
+# é ele que liga a frente ao caminho do manifesto; sem ele, o Kombinat
+# seguiria pelo bundle do registro genérico da Gambi.
 
 [sites]
+name = "kollontai"
+domain = "kollontai.2lp.in"
 target = "cloudflare-pages"
 dir = "site"
+manifest_url = "https://github.com/lumenpink/gost-profile-kollontai/releases/latest/download/ci-manifest.json"
