@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.3] - 2026-12-27
+
+### Documentation
+- atualizar o card social pro modelo novo da Banca (ref #43 - ph3)
+- alinhar assinatura e rodapé à forma canônica (LILYA-002) (ref #47 - ph3)
+
+### Maintenance
+- **release:** v0.1.2 — selo da cascata Kollontai 2.5.0 (ref lumen/gost#106)' (#45) from chore/release-v0-1-2 into main
+
 ## [0.1.2] - 2026-12-21
 
 ### Maintenance
@@ -33,6 +42,10 @@
 
 ### Features
 - **ci:** publicação do site pelo modelo `ci_ready` (GOST §10.9, filho do lumen/gost#109) — `.gost/delivery.toml` declara `name`/`domain`/`manifest_url` na frente `[sites]`; workflow do GitHub ganha `publish-site` em tag `v*` (bundle `site.tar.gz` na release da tag + descritor com digest) e o job final `notify` (manifesto `ci-manifest.json` na release `latest`, OIDC efêmero, URL/audiência por variáveis do repo com skip verde); contrato em `docs/ci-ready-publicacao.md` e `tests/test_ci_ready_contract.sh`; o `deploy-site` da forja permanece até a prova de aceite de ponta a ponta (closes #46 - ph9)
+- **catalog:** nova regra **KOLLONTAI-019** `TOOLCHAIN-PINNED-IN-MANIFESTS` (§3.2) — toolchain pinada conferida nos manifestos: channel/engines em versão exata, Dioxus na família canônica `0.8`, nada de flutuante (`*`/`latest`); fronteira registrada de que XDG/`NO_COLOR` é cláusula da GOST §13.1, sem regra neste perfil (closes #41 - ph9)
+
+### Maintenance
+- **catalog:** `.gost/rules.toml` recompilado com paridade byte a byte à raiz — severidades §17 de KOLLONTAI-001, 002, 005, 011, 014 e 015 em `warn` no compilado, com guarda `tests/test_gost_rules_compiled.sh` (closes #42 - ph9)
 
 ### Documentation
 - **spec:** cascata de versões — Kollontai 2.5.0 herdando a GOSPLAN 1.3.0 (cadeia da tranche §4.1), snapshot `site/2.5.0` (com `languages/`) e `UPGRADE.md` encadeado (`replaces` 2.4.0, `valid_since` 2.1.0) (ref lumen/gost#106)

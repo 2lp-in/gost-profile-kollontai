@@ -55,7 +55,7 @@ else
     FAILED=1
 fi
 
-# 3. rules.toml com exatamente 16 decretos de engenharia
+# 3. rules.toml com exatamente 19 decretos de engenharia
 if python3 -c '
 import re
 import tomllib
@@ -82,9 +82,10 @@ expected_rules = {
     "KOLLONTAI-016": "FORBIDDEN-PATH-DEPENDENCIES",
     "KOLLONTAI-017": "LICENSING-MATRIX-COMPLIANCE",
     "KOLLONTAI-018": "GIT-HOOKS-MAESTRO-PARITY",
+    "KOLLONTAI-019": "TOOLCHAIN-PINNED-IN-MANIFESTS",
 }
 
-assert len(rules) == 18, f"Contagem deve ser 18 decretos de engenharia, obtido: {len(rules)}"
+assert len(rules) == 19, f"Contagem deve ser 19 decretos de engenharia, obtido: {len(rules)}"
 for r_id, exp_name in expected_rules.items():
     assert r_id in rules, f"Regra {r_id} ausente"
     assert re.match(r"^KOLLONTAI-\d{3}$", r_id), f"ID deve ser tridigital: {r_id}"
@@ -99,13 +100,13 @@ for rid in ["KOLLONTAI-013", "KOLLONTAI-014"]:
     assert ".gost/profile.toml" in rules[rid]["script"], f"{rid} deve ler .gost/profile.toml"
     assert "GOSTVER" not in rules[rid]["script"], f"{rid} não deve usar GOSTVER legado"
 '; then
-    echo "  [PASS] rules.toml validado com os 18 decretos de engenharia canônicos"
+    echo "  [PASS] rules.toml validado com os 19 decretos de engenharia canônicos"
 else
     echo "  [FAIL] Validação de rules.toml falhou"
     FAILED=1
 fi
 
-# 4. locales/pt-br.toml com todas as 18 regras
+# 4. locales/pt-br.toml com todas as 19 regras
 if python3 -c '
 import tomllib
 
@@ -114,12 +115,12 @@ with open("'$RULES'", "rb") as f:
 with open("'$LOCALES'", "rb") as f:
     loc = tomllib.load(f).get("rules", {})
 
-assert len(loc) == 18, f"Locale pt-br deve conter 18 regras, obtido: {len(loc)}"
+assert len(loc) == 19, f"Locale pt-br deve conter 19 regras, obtido: {len(loc)}"
 for r_id in canon.keys():
     assert r_id in loc, f"Regra {r_id} ausente no locale"
     assert "description" in loc[r_id], f"description ausente em {r_id} no locale"
 '; then
-    echo "  [PASS] locales/pt-br.toml validado com paridade para 18 regras"
+    echo "  [PASS] locales/pt-br.toml validado com paridade para 19 regras"
 else
     echo "  [FAIL] Validação de locales falhou"
     FAILED=1

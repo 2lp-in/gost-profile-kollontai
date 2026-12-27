@@ -30,4 +30,5 @@ Provisione ou monte a especificação local com `cccp gost setup` / `cccp profil
 
 ---
 
-Feito com amor travesti por [Lumen Pink](https://lumen.pink).
+Orgulhosamente produzido por uma [travesti latina](https://travesti.2lp.in/pt/) 🏳️‍⚧️ :)
+por [Lumen Pink](https://lumen.pink) • Brasil 🇧🇷 • [CC-BY-SA-4.0](LICENSE)
