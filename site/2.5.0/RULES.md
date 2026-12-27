@@ -120,7 +120,7 @@ Responsável pela proteção e telemetria nas fronteiras públicas do ecossistem
 
 ## 3. Matriz de Toolchains Homologadas (*Toolchain Pinning*)
 
-As regras arquiteturais (DDD/Hexagonal), estruturas de diretórios, templates de `Dockerfile` e comandos de cada linguagem residem nos módulos `specs/languages/<lang>.md` da norma GOST. O perfil Kollontai fixa as versões mínimas homologadas para execução local e nas imagens da esteira:
+As regras arquiteturais (DDD/Hexagonal), estruturas de diretórios, templates de `Dockerfile` e comandos de cada linguagem residem nos módulos `languages/<lang>.md` deste perfil Kollontai (casa canônica tática das specs de linguagem). O perfil Kollontai fixa as versões mínimas homologadas para execução local e nas imagens da esteira:
 
 | Stack (`.gost/profile.toml`) | Versão Canônica / Runtime | Runner de Testes & Cobertura (≥90%) | Mutação (Fase 7) | Linter (`-D warnings`) & Formatador |
 | :--- | :--- | :--- | :--- | :--- |
@@ -513,4 +513,6 @@ A autoridade tática de homologação de toolchains, compiladores e convenções
 - **R:** `languages/r.md` — R 4.3+ e reprodutibilidade matemática absoluta.
 
 As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob `https://kollontai.2lp.in/2.5.0/languages/<lang>.md`.
+
+**Origem e recepção:** estas specs migraram do repositório `lumen/gost` (onde residiam em `specs/languages/`) por decisão da Lumen de 2026-11-19 registrada no ticket `lumen/gost#45`, confirmada para execução em 2026-12-27 no mesmo ticket ("migra pra kollontai com já definido"). A recepção neste perfil é o ticket `lumen/gost-profile-kollontai#50`. A norma fundamental GOST permanece agnóstica a linguagens; perfis operacionais (ex.: Lilya) herdam estas specs da Kollontai, com overrides apenas quando necessário.
 
