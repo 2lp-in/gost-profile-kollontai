@@ -383,7 +383,7 @@ html_template = f"""<!DOCTYPE html>
         <a class="btn" href="{PROFILE_VERSION}/RULES.md" download>📥 Baixar {PROFILE_VERSION}/RULES.md</a>
         <a class="btn" href="{PROFILE_VERSION}/RULES.toml">⚙️ Ver {PROFILE_VERSION}/RULES.toml</a>
         <a class="btn" href="{PROFILE_VERSION}/UPGRADE.md">⬆️ Ver UPGRADE.md</a>
-        <a class="btn" href="https://gambi.2lp.in/lumen/gost-profile-kollontai" target="_blank" rel="noopener">🦊 Forja (Gambi)</a>
+        <a class="btn" href="https://gambi.2lp.in/2lp-in/gost-profile-kollontai" target="_blank" rel="noopener">🦊 Forja (Gambi)</a>
         <a class="btn" href="https://gost.2lp.in/3.1.0/RULES.md" target="_blank" rel="noopener">📜 GOST 3.1.0</a>
       </div>
     </header>
@@ -398,7 +398,7 @@ html_template = f"""<!DOCTYPE html>
           Orgulhosamente produzido por uma <a href="https://travesti.2lp.in/pt/">travesti latina</a> 🏳️‍⚧️ :)
         </div>
         <div class="footer-line footer-line-metadata">
-          gost-profile-kollontai v0.1.2 • por <a href="https://lumen.pink">Lumen Pink</a> • Brasil 🇧🇷 • <a href="https://gambi.2lp.in/lumen/gost-profile-kollontai/src/branch/main/LICENSE">CC-BY-SA-4.0</a>
+          gost-profile-kollontai v0.1.2 • por <a href="https://lumen.pink">Lumen Pink</a> • Brasil 🇧🇷 • <a href="https://gambi.2lp.in/2lp-in/gost-profile-kollontai/src/branch/main/LICENSE">CC-BY-SA-4.0</a>
         </div>
       </div>
     </footer>
