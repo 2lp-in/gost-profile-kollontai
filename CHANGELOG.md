@@ -1,5 +1,50 @@
 # Changelog
 
+## [0.2.0] - 2027-01-02
+
+### Features
+- **catalog:** integracao: guarda do compilado em 19 regras pos-merge (ref #41 - ph8)
+- **languages:** recepção das specs de linguagem migradas do lumen/gost (gost#45) (#52)
+- regra KOLLONTAI-019 de toolchain pinada nos manifestos (closes #41 - ph9)
+- **catalog:** higiene: snapshot do site sincronizado e changelog (ref #41 - ph8)
+- **catalog:** regra KOLLONTAI-019 de toolchain pinada nos manifestos (ref #41 - ph5)
+- **catalog:** spec da regra KOLLONTAI-019 de toolchain pinada (ref #41 - ph3)
+- recepcao das specs de linguagem migradas do gost#45 (closes #50 - ph9)
+- adotar ci_ready na publicação do site do perfil Kollontai (closes #46 - ph9)
+- **ci:** publish-site em tag + notify ci_ready no workflow do GitHub (ref #46 - ph5)
+
+### Documentation
+- **languages:** registra recepcao das specs de linguagem do gost#45 (ref #50 - ph3)
+- **ci:** contrato da publicação do site via ci_ready (GOST §10.9) (ref #46 - ph3)
+- atualizar o card social pro modelo novo da Banca (closes #43 - ph9)
+- atualizar o card social pro modelo novo da Banca (ref #43 - ph3)
+- alinhar assinatura e rodapé à forma canônica (LILYA-002) (closes #47 - ph9)
+- alinhar assinatura e rodapé à forma canônica (LILYA-002) (ref #47 - ph3)
+
+### Testing
+- **catalog:** mutacao dirigida da KOLLONTAI-019 no motor real (ref #41 - ph7)
+- **catalog:** vermelho: contrato da regra KOLLONTAI-019 (ref #41 - ph4)
+- **ci:** mutação dirigida do contrato ci_ready: 6/6 mortos (ref #46 - ph7)
+- **ci:** vermelho: contrato ci_ready da publicação do site (ref #46 - ph4)
+
+### Maintenance
+- **refs:** atualizar URL canonica da Gambi apos transferencia para 2lp-in (ref #55 - ph3)
+- adotar ci_ready na publicação do site do perfil Kollontai (closes #46 - ph9)' (#51) from feat/46-adotar-ci-ready-na-publicacao-do-site-filho-do-lumen-gost-109 into main
+- Merge remote-tracking branch 'origin/main' into feat/46-adotar-ci-ready-na-publicacao-do-site-filho-do-lumen-gost-109
+- atualizar o card social pro modelo novo da Banca (closes #43)' (#49) from docs/43-atualizar-o-card-social-pro-modelo-novo-da-banca into main
+- Merge remote-tracking branch 'origin/main' into docs/43-atualizar-o-card-social-pro-modelo-novo-da-banca
+- **catalog:** toolchain pinada conferida nos manifestos — KOLLONTAI-019 (closes #41)' (#54) from feat/41-rules-catalog-toolchain-pinada-conferida-nos-manifestos-3 into main
+- sincronizar branch do #41 com a main pos-#42/#47 (integracao)
+- Merge remote-tracking branch 'origin/main' into feat/50-recepcao-das-specs-de-linguagem-migradas-do-lumen-gost-gost-45
+- alinhar assinatura e rodapé à forma canônica (LILYA-002) (closes #47)' (#48) from docs/47-alinhar-rodape-do-site-a-forma-canonica-lilya-002 into main
+- **catalog:** recompilar .gost/rules.toml com as severidades da raiz (closes #42)' (#53) from chore/42-recompilar-gost-rules-toml-com-as-severidades-da-raiz-17 into main
+- recompilar .gost/rules.toml com as severidades da raiz (closes #42 - ph9)
+- **catalog:** higiene: changelog e suite completa verde (ref #42 - ph8)
+- **catalog:** guarda de paridade raiz x compilado (ref #42 - ph5)
+- **catalog:** recompilar .gost/rules.toml com as severidades da raiz (ref #42 - ph3)
+- **ci:** higiene: changelog do ci_ready e suíte completa verde (ref #46 - ph8)
+- **release:** v0.1.2 — selo da cascata Kollontai 2.5.0 (ref lumen/gost#106)' (#45) from chore/release-v0-1-2 into main
+
 ## [0.1.3] - 2026-12-27
 
 ### Documentation
